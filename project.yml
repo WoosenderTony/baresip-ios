@@ -1,0 +1,43 @@
+name: BaresipIOS
+options:
+  bundleIdPrefix: com.woosender.baresip
+targets:
+  BaresipIOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - BaresipIOS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_UIBackgroundModes: [voip, audio]
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "This app requires microphone access to make VoIP calls."
+        SWIFT_OBJC_BRIDGING_HEADER: BaresipIOS/BaresipBridge-Header.h
+        HEADER_SEARCH_PATHS: [
+          "$(PROJECT_DIR)/Frameworks/baresip.xcframework/ios-arm64/Headers",
+          "$(PROJECT_DIR)/Frameworks/baresip.xcframework/ios-arm64_x86_64-simulator/Headers",
+          "$(PROJECT_DIR)/Frameworks/re.xcframework/ios-arm64/Headers",
+          "$(PROJECT_DIR)/Frameworks/re.xcframework/ios-arm64_x86_64-simulator/Headers",
+          "$(PROJECT_DIR)/Frameworks/libcrypto.xcframework/ios-arm64/Headers",
+          "$(PROJECT_DIR)/Frameworks/libcrypto.xcframework/ios-arm64_x86_64-simulator/Headers"
+        ]
+        OTHER_LDFLAGS: "$(inherited) -lresolv"
+    dependencies:
+      - framework: Frameworks/libssl.xcframework
+        embed: false
+      - framework: Frameworks/libcrypto.xcframework
+        embed: false
+      - framework: Frameworks/re.xcframework
+        embed: false
+      - framework: Frameworks/baresip.xcframework
+        embed: false
+      - sdk: AudioToolbox.framework
+      - sdk: AVFoundation.framework
+      - sdk: SystemConfiguration.framework
+      - sdk: CFNetwork.framework
+      - sdk: CoreMedia.framework
+      - sdk: CoreVideo.framework
+      - sdk: libz.tbd
+

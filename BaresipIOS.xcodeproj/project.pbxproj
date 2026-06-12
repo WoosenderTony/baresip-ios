@@ -1,0 +1,393 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00575A79521A8DF95F6DC7FA /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C327FB931116EF858A425D45 /* CoreMedia.framework */; };
+		10E474519A39B37E85DA73A9 /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E23C1DFF0C0A936BE0A42074 /* CoreVideo.framework */; };
+		13E055DA7253F69A4EEC61F9 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 42CE24E74300D621C0411F85 /* AVFoundation.framework */; };
+		56A8F9847DE1B292A626D83A /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = A6BB82B4956B4147CA34F976 /* libz.tbd */; };
+		73E0E9B7CA116071949C7ECC /* baresip.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 708DCDE6513E69BE489AA647 /* baresip.xcframework */; };
+		75330C1C2D030C5142C0ABA1 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 864E9863E59F91FD2D2879FE /* AudioToolbox.framework */; };
+		87B762F5DF841BEDB48CCB36 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39E0881973CB0D1662D9CC0C /* CFNetwork.framework */; };
+		918102577E48406197C80EF7 /* re.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2547E6984C58329584A9FBCF /* re.xcframework */; };
+		A0AF1424DE457E9CF642EBE3 /* libssl.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 063A7678975600280B47EC27 /* libssl.xcframework */; };
+		AAAF2B77A0E18B8D5547916E /* BaresipManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A47DC8B5E4A8EDA9571224 /* BaresipManager.swift */; };
+		CA2CF75FB85BEFDA46CE23F7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE495220E6E77CE2CEA4691F /* ContentView.swift */; };
+		CC2D3D7E7982A782FF0FF953 /* libcrypto.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97C26A1D822DFC6D0900B6EC /* libcrypto.xcframework */; };
+		F26CE7B04CB57462D5151FE7 /* BaresipIOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFFBCF1FBDBAEF4A6912D76 /* BaresipIOSApp.swift */; };
+		FB7E83FC4BFA10ED247A686D /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2A774B80E19459167F0AEB4B /* SystemConfiguration.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		063A7678975600280B47EC27 /* libssl.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libssl.xcframework; path = Frameworks/libssl.xcframework; sourceTree = "<group>"; };
+		1A39D7C8E9DCBEF992E54486 /* BaresipIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BaresipIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2547E6984C58329584A9FBCF /* re.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = re.xcframework; path = Frameworks/re.xcframework; sourceTree = "<group>"; };
+		2A774B80E19459167F0AEB4B /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
+		32A47DC8B5E4A8EDA9571224 /* BaresipManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaresipManager.swift; sourceTree = "<group>"; };
+		39E0881973CB0D1662D9CC0C /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
+		42CE24E74300D621C0411F85 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		559F6E1BD86473A3C5A78240 /* BaresipBridge-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "BaresipBridge-Header.h"; sourceTree = "<group>"; };
+		5AFFBCF1FBDBAEF4A6912D76 /* BaresipIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaresipIOSApp.swift; sourceTree = "<group>"; };
+		708DCDE6513E69BE489AA647 /* baresip.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = baresip.xcframework; path = Frameworks/baresip.xcframework; sourceTree = "<group>"; };
+		864E9863E59F91FD2D2879FE /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		97C26A1D822DFC6D0900B6EC /* libcrypto.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libcrypto.xcframework; path = Frameworks/libcrypto.xcframework; sourceTree = "<group>"; };
+		A6BB82B4956B4147CA34F976 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
+		C327FB931116EF858A425D45 /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
+		E23C1DFF0C0A936BE0A42074 /* CoreVideo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreVideo.framework; path = System/Library/Frameworks/CoreVideo.framework; sourceTree = SDKROOT; };
+		EE495220E6E77CE2CEA4691F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F023DDFF64EDAFEA94787C07 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0AF1424DE457E9CF642EBE3 /* libssl.xcframework in Frameworks */,
+				CC2D3D7E7982A782FF0FF953 /* libcrypto.xcframework in Frameworks */,
+				918102577E48406197C80EF7 /* re.xcframework in Frameworks */,
+				73E0E9B7CA116071949C7ECC /* baresip.xcframework in Frameworks */,
+				75330C1C2D030C5142C0ABA1 /* AudioToolbox.framework in Frameworks */,
+				13E055DA7253F69A4EEC61F9 /* AVFoundation.framework in Frameworks */,
+				FB7E83FC4BFA10ED247A686D /* SystemConfiguration.framework in Frameworks */,
+				87B762F5DF841BEDB48CCB36 /* CFNetwork.framework in Frameworks */,
+				00575A79521A8DF95F6DC7FA /* CoreMedia.framework in Frameworks */,
+				10E474519A39B37E85DA73A9 /* CoreVideo.framework in Frameworks */,
+				56A8F9847DE1B292A626D83A /* libz.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		272E95286E7640C4C95C7250 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				864E9863E59F91FD2D2879FE /* AudioToolbox.framework */,
+				42CE24E74300D621C0411F85 /* AVFoundation.framework */,
+				708DCDE6513E69BE489AA647 /* baresip.xcframework */,
+				39E0881973CB0D1662D9CC0C /* CFNetwork.framework */,
+				C327FB931116EF858A425D45 /* CoreMedia.framework */,
+				E23C1DFF0C0A936BE0A42074 /* CoreVideo.framework */,
+				97C26A1D822DFC6D0900B6EC /* libcrypto.xcframework */,
+				063A7678975600280B47EC27 /* libssl.xcframework */,
+				A6BB82B4956B4147CA34F976 /* libz.tbd */,
+				2547E6984C58329584A9FBCF /* re.xcframework */,
+				2A774B80E19459167F0AEB4B /* SystemConfiguration.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		2A5BD58A2783F7A5BEF927C3 = {
+			isa = PBXGroup;
+			children = (
+				ECC520A4158D23E6E9665D60 /* BaresipIOS */,
+				272E95286E7640C4C95C7250 /* Frameworks */,
+				57024AD5A1D0722BC95ACE26 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		57024AD5A1D0722BC95ACE26 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A39D7C8E9DCBEF992E54486 /* BaresipIOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		ECC520A4158D23E6E9665D60 /* BaresipIOS */ = {
+			isa = PBXGroup;
+			children = (
+				559F6E1BD86473A3C5A78240 /* BaresipBridge-Header.h */,
+				5AFFBCF1FBDBAEF4A6912D76 /* BaresipIOSApp.swift */,
+				32A47DC8B5E4A8EDA9571224 /* BaresipManager.swift */,
+				EE495220E6E77CE2CEA4691F /* ContentView.swift */,
+			);
+			path = BaresipIOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D87EC4A731EB802919EE786E /* BaresipIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9EA0C837F8AE79AFE1156869 /* Build configuration list for PBXNativeTarget "BaresipIOS" */;
+			buildPhases = (
+				D67F4B790C915EC697FA7098 /* Sources */,
+				F023DDFF64EDAFEA94787C07 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BaresipIOS;
+			packageProductDependencies = (
+			);
+			productName = BaresipIOS;
+			productReference = 1A39D7C8E9DCBEF992E54486 /* BaresipIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E970A100C3D3D0C149EBA70C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 67BA2191B373FF7FEAB9D76E /* Build configuration list for PBXProject "BaresipIOS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2A5BD58A2783F7A5BEF927C3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 57024AD5A1D0722BC95ACE26 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D87EC4A731EB802919EE786E /* BaresipIOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D67F4B790C915EC697FA7098 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F26CE7B04CB57462D5151FE7 /* BaresipIOSApp.swift in Sources */,
+				AAAF2B77A0E18B8D5547916E /* BaresipManager.swift in Sources */,
+				CA2CF75FB85BEFDA46CE23F7 /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		15A30F79A5A86CA5C4ABBD64 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Frameworks\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/Frameworks/baresip.xcframework/ios-arm64/Headers",
+					"$(PROJECT_DIR)/Frameworks/baresip.xcframework/ios-arm64_x86_64-simulator/Headers",
+					"$(PROJECT_DIR)/Frameworks/re.xcframework/ios-arm64/Headers",
+					"$(PROJECT_DIR)/Frameworks/re.xcframework/ios-arm64_x86_64-simulator/Headers",
+					"$(PROJECT_DIR)/Frameworks/libcrypto.xcframework/ios-arm64/Headers",
+					"$(PROJECT_DIR)/Frameworks/libcrypto.xcframework/ios-arm64_x86_64-simulator/Headers",
+				);
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app requires microphone access to make VoIP calls.";
+				INFOPLIST_KEY_UIBackgroundModes = (
+					voip,
+					audio,
+				);
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) -lresolv";
+				PRODUCT_BUNDLE_IDENTIFIER = com.woosender.baresip.BaresipIOS;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "BaresipIOS/BaresipBridge-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5D849492F5D03C5DC45E0996 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Frameworks\"",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/Frameworks/baresip.xcframework/ios-arm64/Headers",
+					"$(PROJECT_DIR)/Frameworks/baresip.xcframework/ios-arm64_x86_64-simulator/Headers",
+					"$(PROJECT_DIR)/Frameworks/re.xcframework/ios-arm64/Headers",
+					"$(PROJECT_DIR)/Frameworks/re.xcframework/ios-arm64_x86_64-simulator/Headers",
+					"$(PROJECT_DIR)/Frameworks/libcrypto.xcframework/ios-arm64/Headers",
+					"$(PROJECT_DIR)/Frameworks/libcrypto.xcframework/ios-arm64_x86_64-simulator/Headers",
+				);
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app requires microphone access to make VoIP calls.";
+				INFOPLIST_KEY_UIBackgroundModes = (
+					voip,
+					audio,
+				);
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) -lresolv";
+				PRODUCT_BUNDLE_IDENTIFIER = com.woosender.baresip.BaresipIOS;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "BaresipIOS/BaresipBridge-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6C01E321182AACDB49FCC958 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BBA42D89B8EB468F841148B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		67BA2191B373FF7FEAB9D76E /* Build configuration list for PBXProject "BaresipIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BBA42D89B8EB468F841148B2 /* Debug */,
+				6C01E321182AACDB49FCC958 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9EA0C837F8AE79AFE1156869 /* Build configuration list for PBXNativeTarget "BaresipIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D849492F5D03C5DC45E0996 /* Debug */,
+				15A30F79A5A86CA5C4ABBD64 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E970A100C3D3D0C149EBA70C /* Project object */;
+}
