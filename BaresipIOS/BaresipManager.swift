@@ -341,6 +341,23 @@ public class BaresipManager: ObservableObject {
         let callPtr = bevent_get_call(event)
         log("Baresip Event: \(evName) \(text)")
         
+        if ev == BEVENT_SIPSESS_CONN {
+            if let msgPtr = bevent_get_msg(event) {
+                if let uaPtr = uag_find_msg(msgPtr) {
+                    log("Accepting incoming SIP session connection...")
+                    let err = ua_accept(uaPtr, msgPtr)
+                    if err != 0 {
+                        log("Failed to accept incoming SIP session: error \(err)")
+                    }
+                } else {
+                    log("Error: User Agent not found for incoming SIP session message.")
+                }
+            } else {
+                log("Error: SIP message pointer is nil for SIPSESS_CONN event.")
+            }
+            return
+        }
+        
         DispatchQueue.main.async {
             switch ev {
             // Registration Events
