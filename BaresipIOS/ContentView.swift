@@ -4,6 +4,8 @@ struct ContentView: View {
     @StateObject private var manager = BaresipManager.shared
     
     @State private var sipAor: String = ""
+    @State private var callerId: String = ""
+    @State private var loggedId: String = ""
     @State private var destinationUri: String = ""
     
     var body: some View {
@@ -121,7 +123,38 @@ struct ContentView: View {
                                 .disableAutocorrection(true)
                         }
                         
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Outbound Caller ID")
+                                .font(.caption)
+                                .foregroundColor(Color(hex: "7C8296"))
+                            
+                            TextField("+16143726410", text: $callerId)
+                                .padding()
+                                .background(Color(hex: "13151D"))
+                                .foregroundColor(.white)
+                                .cornerRadius(10)
+                                .font(.system(size: 14, design: .monospaced))
+                                .autocapitalization(.none)
+                                .disableAutocorrection(true)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Plivo Logged ID")
+                                .font(.caption)
+                                .foregroundColor(Color(hex: "7C8296"))
+                            
+                            TextField("5e2cdc51-5554-4fa4-bb50-24de57b4c7a4", text: $loggedId)
+                                .padding()
+                                .background(Color(hex: "13151D"))
+                                .foregroundColor(.white)
+                                .cornerRadius(10)
+                                .font(.system(size: 14, design: .monospaced))
+                                .autocapitalization(.none)
+                                .disableAutocorrection(true)
+                        }
+                        
                         Button(action: {
+                            manager.saveCustomHeaders(callerId: callerId, loggedId: loggedId)
                             manager.registerAccount(aor: sipAor)
                         }) {
                             Text("Save & Register")
@@ -235,6 +268,11 @@ struct ContentView: View {
                     
                 }
                 .padding()
+            }
+            .onAppear {
+                self.sipAor = manager.registeredAor
+                self.callerId = manager.callerId
+                self.loggedId = manager.loggedId
             }
         }
     }

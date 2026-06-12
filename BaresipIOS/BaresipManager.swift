@@ -15,6 +15,12 @@ public enum SIPCallState: String {
     case established = "Connected"
 }
 
+private func baresipEventCallback(ev: bevent_ev, event: OpaquePointer?, arg: UnsafeMutableRawPointer?) {
+    guard let arg = arg, let event = event else { return }
+    let manager = Unmanaged<BaresipManager>.fromOpaque(arg).takeUnretainedValue()
+    manager.handleBaresipEvent(ev, event: event)
+}
+
 public class BaresipManager: ObservableObject {
     public static let shared = BaresipManager()
     
@@ -23,11 +29,37 @@ public class BaresipManager: ObservableObject {
     @Published public var activeCallRemoteUri: String = ""
     @Published public var logMessages: [String] = []
     
+    @Published public var callerId: String = ""
+    @Published public var loggedId: String = ""
+    @Published public var registeredAor: String = ""
+    
     private var isRunning = false
     private var ua: OpaquePointer? = nil
     private var activeCall: OpaquePointer? = nil
     
-    private init() {}
+    private init() {
+        if UserDefaults.standard.string(forKey: "SIP_AOR") == nil {
+            // Set default Plivo credentials from Android assets
+            let defaultAor = "<sip:qa1441019378148963@phone.plivo.com>;auth_user=qa1441019378148963;auth_pass=71e61a"
+            UserDefaults.standard.set(defaultAor, forKey: "SIP_AOR")
+            UserDefaults.standard.set("+16143726410", forKey: "SIP_CALLER_ID")
+            UserDefaults.standard.set("5e2cdc51-5554-4fa4-bb50-24de57b4c7a4", forKey: "SIP_LOGGED_ID")
+        }
+        
+        self.callerId = UserDefaults.standard.string(forKey: "SIP_CALLER_ID") ?? ""
+        self.loggedId = UserDefaults.standard.string(forKey: "SIP_LOGGED_ID") ?? ""
+        self.registeredAor = UserDefaults.standard.string(forKey: "SIP_AOR") ?? ""
+    }
+    
+    public func saveCustomHeaders(callerId: String, loggedId: String) {
+        DispatchQueue.main.async {
+            self.callerId = callerId
+            self.loggedId = loggedId
+            UserDefaults.standard.set(callerId, forKey: "SIP_CALLER_ID")
+            UserDefaults.standard.set(loggedId, forKey: "SIP_LOGGED_ID")
+            self.log("Saved custom headers: CallerID=\(callerId), LoggedID=\(loggedId)")
+        }
+    }
     
     public func start() {
         guard !isRunning else { return }
@@ -53,14 +85,24 @@ public class BaresipManager: ObservableObject {
             return
         }
         
-        // 3. Load configurations and modules
+        // 3. Load configurations
         let err_conf = conf_configure()
         if err_conf != 0 {
             log("Warning: conf_configure returned \(err_conf)")
         }
         
+        // 3.1 Initialize async thread pool
+        re_thread_async_init(4)
+        
+        // 3.2 Initialize Baresip core
+        let err_baresip = baresip_init(conf_config())
+        if err_baresip != 0 {
+            log("Failed to initialize Baresip core: error \(err_baresip)")
+            return
+        }
+        
         // 4. Initialize User Agent
-        let err_ua = ua_init("BaresipIOS", true, true, false)
+        let err_ua = ua_init("BaresipIOS", true, true, true)
         if err_ua != 0 {
             log("Failed to initialize User Agent: error \(err_ua)")
             return
@@ -71,11 +113,7 @@ public class BaresipManager: ObservableObject {
         
         // 6. Register for Baresip events
         let selfPointer = UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
-        bevent_register({ (ev, event, arg) in
-            guard let arg = arg, let event = event else { return }
-            let manager = Unmanaged<BaresipManager>.fromOpaque(arg).takeUnretainedValue()
-            manager.handleBaresipEvent(ev, event: event)
-        }, selfPointer)
+        bevent_register(baresipEventCallback, selfPointer)
         
         // 7. Start the event loop thread
         Thread.detachNewThread {
@@ -83,14 +121,24 @@ public class BaresipManager: ObservableObject {
             re_main(nil)
             self.log("Baresip event loop thread exited.")
         }
+        
+        // 8. Auto-register on startup if there is a saved AOR
+        if !self.registeredAor.isEmpty {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                self.log("Auto-registering saved account: \(self.registeredAor)")
+                self.registerAccount(aor: self.registeredAor)
+            }
+        }
     }
     
     public func stop() {
         guard isRunning else { return }
         log("Stopping Baresip SIP Stack...")
         
-        bevent_unregister({ (ev, event, arg) in }) // Dummy C function pointer to match signature if needed
+        bevent_unregister(baresipEventCallback)
         ua_close()
+        baresip_close()
+        re_thread_async_close()
         libre_close()
         isRunning = false
         
@@ -104,6 +152,11 @@ public class BaresipManager: ObservableObject {
     
     public func registerAccount(aor: String) {
         log("Registering account: \(aor)")
+        
+        DispatchQueue.main.async {
+            self.registeredAor = aor
+            UserDefaults.standard.set(aor, forKey: "SIP_AOR")
+        }
         
         // If there's an existing UA, release it
         if let existingUA = self.ua {
@@ -127,16 +180,77 @@ public class BaresipManager: ObservableObject {
         }
     }
     
+    private func addCustomHeader(name: String, value: String) {
+        guard let ua = self.ua else { return }
+        
+        name.withCString { namePtr in
+            var namePl = pl(p: namePtr, l: name.utf8.count)
+            value.withCString { valuePtr in
+                var valuePl = pl(p: valuePtr, l: value.utf8.count)
+                ua_add_custom_hdr(ua, &namePl, &valuePl)
+            }
+        }
+    }
+    
+    private func removeCustomHeader(name: String) {
+        guard let ua = self.ua else { return }
+        
+        name.withCString { namePtr in
+            var namePl = pl(p: namePtr, l: name.utf8.count)
+            ua_rm_custom_hdr(ua, &namePl)
+        }
+    }
+    
+    private func getAorDomain() -> String {
+        guard !registeredAor.isEmpty else { return "phone.plivo.com" }
+        let parts = registeredAor.components(separatedBy: "@")
+        guard parts.count > 1 else { return "phone.plivo.com" }
+        let hostPart = parts[1].components(separatedBy: ";")[0]
+        let hostClean = hostPart.components(separatedBy: ":")[0]
+        let hostBrackets = hostClean.replacingOccurrences(of: ">", with: "").replacingOccurrences(of: "<", with: "")
+        return hostBrackets.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+    
     public func makeCall(toUri: String) {
         guard let ua = self.ua else {
             log("Error: No registered account to place a call")
             return
         }
-        log("Placing call to: \(toUri)")
+        log("Raw dial input: \(toUri)")
+        
+        // Clean the destination number
+        var cleanDest = toUri
+        if cleanDest.hasPrefix("sip:") {
+            cleanDest = String(cleanDest.dropFirst(4))
+        }
+        if let atIndex = cleanDest.firstIndex(of: "@") {
+            cleanDest = String(cleanDest[..<atIndex])
+        }
+        if let semiIndex = cleanDest.firstIndex(of: ";") {
+            cleanDest = String(cleanDest[..<semiIndex])
+        }
+        if let questIndex = cleanDest.firstIndex(of: "?") {
+            cleanDest = String(cleanDest[..<questIndex])
+        }
+        
+        // Resolve Plivo dynamic parameters
+        let fromPhoneNumber = callerId.isEmpty ? "+16143726410" : callerId
+        let activeLoggedId = loggedId.isEmpty ? "5e2cdc51-5554-4fa4-bb50-24de57b4c7a4" : loggedId
+        
+        // Remove old headers (if any) and inject the actual headers
+        removeCustomHeader(name: "X-PH-CallerId")
+        removeCustomHeader(name: "X-PH-LoggedId")
+        addCustomHeader(name: "X-PH-CallerId", value: fromPhoneNumber)
+        addCustomHeader(name: "X-PH-LoggedId", value: activeLoggedId)
+        
+        // Build the correct standard SIP URI
+        let plivoDomain = getAorDomain()
+        let sipUri = "sip:\(cleanDest)@\(plivoDomain);user=phone"
+        log("Calling routing URI: \(sipUri)")
         
         var call: OpaquePointer? = nil
         // vidmode: 0 = off, 1 = on
-        let err = ua_connect(ua, &call, nil, toUri, VIDMODE_OFF)
+        let err = ua_connect(ua, &call, nil, sipUri, VIDMODE_OFF)
         if err == 0 && call != nil {
             self.activeCall = call
         } else {
@@ -162,7 +276,7 @@ public class BaresipManager: ObservableObject {
         ua_hangup(ua, call, 0, nil)
     }
     
-    private func handleBaresipEvent(_ ev: bevent_ev, event: OpaquePointer) {
+    fileprivate func handleBaresipEvent(_ ev: bevent_ev, event: OpaquePointer) {
         let evName = String(cString: bevent_str(ev))
         let text = bevent_get_text(event) != nil ? String(cString: bevent_get_text(event)) : ""
         log("Baresip Event: \(evName) \(text)")
