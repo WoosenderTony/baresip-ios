@@ -6,7 +6,7 @@ struct ContentView: View {
     @State private var sipAor: String = ""
     @State private var callerId: String = ""
     @State private var loggedId: String = ""
-    @State private var destinationUri: String = ""
+    @State private var destinationUri: String = "+19542185461"
     
     var body: some View {
         ZStack {
@@ -17,6 +17,9 @@ struct ContentView: View {
                 endPoint: .bottomTrailing
             )
             .ignoresSafeArea()
+            .onTapGesture {
+                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+            }
             
             ScrollView {
                 VStack(spacing: 24) {
@@ -55,6 +58,17 @@ struct ContentView: View {
                                         .lineLimit(1)
                                 }
                                 Spacer()
+                                
+                                Button(action: {
+                                    withAnimation { manager.toggleSpeakerphone() }
+                                }) {
+                                    Image(systemName: manager.isSpeakerPhone ? "speaker.wave.3.fill" : "speaker.wave.1.fill")
+                                        .foregroundColor(.white)
+                                        .font(.system(size: 14, weight: .bold))
+                                        .padding(10)
+                                        .background(manager.isSpeakerPhone ? Color(hex: "3A86F0") : Color(hex: "292D3E"))
+                                        .clipShape(Circle())
+                                }
                             }
                             
                             HStack(spacing: 20) {
@@ -268,6 +282,13 @@ struct ContentView: View {
                     
                 }
                 .padding()
+                .background(
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                        }
+                )
             }
             .onAppear {
                 self.sipAor = manager.registeredAor

@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import AVFoundation
 
 public enum SIPRegistrationStatus: String {
     case unregistered = "Unregistered"
@@ -28,6 +29,7 @@ public class BaresipManager: ObservableObject {
     @Published public var callState: SIPCallState = .idle
     @Published public var activeCallRemoteUri: String = ""
     @Published public var logMessages: [String] = []
+    @Published public var isSpeakerPhone: Bool = false
     
     @Published public var callerId: String = ""
     @Published public var loggedId: String = ""
@@ -61,11 +63,68 @@ public class BaresipManager: ObservableObject {
         }
     }
     
+    private func configureAudioSession() {
+        let session = AVAudioSession.sharedInstance()
+        do {
+            try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.allowBluetooth])
+            try session.setActive(true, options: .notifyOthersOnDeactivation)
+            log("AVAudioSession successfully configured and activated.")
+        } catch {
+            log("Failed to configure/activate AVAudioSession: \(error.localizedDescription)")
+        }
+    }
+    
+    public func toggleSpeakerphone() {
+        let session = AVAudioSession.sharedInstance()
+        do {
+            if isSpeakerPhone {
+                try session.overrideOutputAudioPort(.none)
+                DispatchQueue.main.async {
+                    self.isSpeakerPhone = false
+                }
+                log("Audio routed to receiver (earpiece).")
+            } else {
+                try session.overrideOutputAudioPort(.speaker)
+                DispatchQueue.main.async {
+                    self.isSpeakerPhone = true
+                }
+                log("Audio routed to speakerphone.")
+            }
+        } catch {
+            log("Failed to toggle speakerphone: \(error.localizedDescription)")
+        }
+    }
+    
+    private func requestMicrophonePermission() {
+        let session = AVAudioSession.sharedInstance()
+        switch session.recordPermission {
+        case .undetermined:
+            log("Microphone permission: Undetermined. Requesting...")
+            session.requestRecordPermission { granted in
+                self.log("Microphone permission request result: \(granted)")
+                if granted {
+                    self.configureAudioSession()
+                }
+            }
+        case .denied:
+            log("Microphone permission: Denied. Please enable it in Settings.")
+        case .granted:
+            log("Microphone permission: Granted.")
+            configureAudioSession()
+        @unknown default:
+            break
+        }
+    }
+    
     public func start() {
         guard !isRunning else { return }
         isRunning = true
         
         log("Starting Baresip SIP Stack...")
+        
+        // Setup Audio Session and request microphone permission
+        configureAudioSession()
+        requestMicrophonePermission()
         
         // 1. Set config path to application support directory
         let fileManager = FileManager.default
@@ -279,6 +338,7 @@ public class BaresipManager: ObservableObject {
     fileprivate func handleBaresipEvent(_ ev: bevent_ev, event: OpaquePointer) {
         let evName = String(cString: bevent_str(ev))
         let text = bevent_get_text(event) != nil ? String(cString: bevent_get_text(event)) : ""
+        let callPtr = bevent_get_call(event)
         log("Baresip Event: \(evName) \(text)")
         
         DispatchQueue.main.async {
@@ -295,21 +355,25 @@ public class BaresipManager: ObservableObject {
                 
             // Call Events
             case BEVENT_CALL_INCOMING:
-                self.activeCall = bevent_get_call(event)
+                self.activeCall = callPtr
                 self.callState = .incoming
                 self.activeCallRemoteUri = text
             case BEVENT_CALL_OUTGOING:
-                self.activeCall = bevent_get_call(event)
+                self.activeCall = callPtr
                 self.callState = .ringing
                 self.activeCallRemoteUri = text
             case BEVENT_CALL_RINGING:
                 self.callState = .ringing
             case BEVENT_CALL_ESTABLISHED:
                 self.callState = .established
+                if self.activeCall == nil {
+                    self.activeCall = callPtr
+                }
             case BEVENT_CALL_CLOSED:
                 self.callState = .idle
                 self.activeCall = nil
                 self.activeCallRemoteUri = ""
+                self.isSpeakerPhone = false
                 
             default:
                 break

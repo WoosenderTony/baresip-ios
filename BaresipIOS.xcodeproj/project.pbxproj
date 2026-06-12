@@ -25,7 +25,7 @@
 
 /* Begin PBXFileReference section */
 		063A7678975600280B47EC27 /* libssl.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libssl.xcframework; path = Frameworks/libssl.xcframework; sourceTree = "<group>"; };
-		1A39D7C8E9DCBEF992E54486 /* BaresipIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BaresipIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A39D7C8E9DCBEF992E54486 /* BaresipIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BaresipIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2547E6984C58329584A9FBCF /* re.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = re.xcframework; path = Frameworks/re.xcframework; sourceTree = "<group>"; };
 		2A774B80E19459167F0AEB4B /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
 		32A47DC8B5E4A8EDA9571224 /* BaresipManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaresipManager.swift; sourceTree = "<group>"; };
@@ -139,8 +139,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-				};
 			};
 			buildConfigurationList = 67BA2191B373FF7FEAB9D76E /* Build configuration list for PBXProject "BaresipIOS" */;
 			developmentRegion = en;
@@ -180,6 +178,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 94629TG5D6;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"Frameworks\"",
@@ -194,18 +193,18 @@
 					"$(PROJECT_DIR)/Frameworks/libcrypto.xcframework/ios-arm64_x86_64-simulator/Headers",
 				);
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app requires microphone access to make VoIP calls.";
-				INFOPLIST_KEY_UIBackgroundModes = (
-					voip,
-					audio,
-				);
+				INFOPLIST_KEY_UIBackgroundModes = "voip audio";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				OTHER_LDFLAGS = "$(inherited) -lresolv";
-				PRODUCT_BUNDLE_IDENTIFIER = com.woosender.baresip.BaresipIOS;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lresolv",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.woosender.mobilern.dev;
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "BaresipIOS/BaresipBridge-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -217,6 +216,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 94629TG5D6;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"Frameworks\"",
@@ -231,18 +231,18 @@
 					"$(PROJECT_DIR)/Frameworks/libcrypto.xcframework/ios-arm64_x86_64-simulator/Headers",
 				);
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app requires microphone access to make VoIP calls.";
-				INFOPLIST_KEY_UIBackgroundModes = (
-					voip,
-					audio,
-				);
+				INFOPLIST_KEY_UIBackgroundModes = "voip audio";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				OTHER_LDFLAGS = "$(inherited) -lresolv";
-				PRODUCT_BUNDLE_IDENTIFIER = com.woosender.baresip.BaresipIOS;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lresolv",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.woosender.mobilern.dev;
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "BaresipIOS/BaresipBridge-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";

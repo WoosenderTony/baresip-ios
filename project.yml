@@ -6,6 +6,7 @@ targets:
     type: application
     platform: iOS
     deploymentTarget: "14.0"
+    bundleId: com.woosender.mobilern.dev
     sources:
       - BaresipIOS
     settings:
